@@ -3,34 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineMatch - Fiches de Films</title>
-    <!-- Font Awesome -->
+    <title>CineMatch - Découvrez votre prochain film préféré</title>
+    <!-- Font Awesome 6 (gratuit) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
-        /* ===== VARIABLES ===== */
+        /* ===== VARIABLES CSS ===== 
+           Centralise toutes les couleurs et espacements pour une maintenance facile */
         :root {
-            --primary: #e50914;
-            --primary-dark: #b2070d;
-            --dark: #0a0a0a;
-            --dark-card: #141414;
-            --dark-hover: #1e1e1e;
-            --light: #ffffff;
-            --gray: #6c757d;
-            --success: #28a745;
-            --warning: #ffc107;
-            --danger: #dc3545;
-            --info: #17a2b8;
-            --shadow: 0 8px 32px rgba(0,0,0,0.4);
-            --radius: 12px;
+            --primary: #e50914;        /* Couleur principale Netflix */
+            --primary-dark: #b2070d;   /* Version plus foncée pour les hovers */
+            --dark: #0a0a0a;           /* Fond principal */
+            --dark-card: #141414;      /* Fond des cartes */
+            --dark-hover: #1e1e1e;     /* Fond au survol */
+            --light: #ffffff;          /* Texte blanc */
+            --gray: #6c757d;           /* Texte gris */
+            --success: #28a745;        /* Vert pour les succès */
+            --warning: #ffc107;        /* Jaune pour les notes */
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);  /* Ombre portée */
+            --radius: 12px;            /* Rayon de bordure */
         }
 
+        /* ===== RESET CSS ===== 
+           Supprime les marges et padding par défaut */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        /* ===== STYLES GÉNÉRAUX ===== */
         body {
             font-family: 'Segoe UI', Roboto, sans-serif;
             background: var(--dark);
@@ -38,7 +40,7 @@
             line-height: 1.6;
         }
 
-        /* ===== NAVIGATION ===== */
+        /* ===== BARRE DE NAVIGATION ===== */
         .navbar {
             background: rgba(0,0,0,0.95);
             padding: 1rem 2rem;
@@ -57,6 +59,7 @@
             align-items: center;
         }
 
+        /* Logo avec animation */
         .logo {
             display: flex;
             align-items: center;
@@ -66,6 +69,7 @@
         .logo i {
             color: var(--primary);
             font-size: 2rem;
+            animation: pulse 2s infinite;
         }
 
         .logo h1 {
@@ -76,6 +80,7 @@
             -webkit-text-fill-color: transparent;
         }
 
+        /* Liens de navigation */
         .nav-links a {
             color: var(--light);
             text-decoration: none;
@@ -91,6 +96,7 @@
             background: var(--primary);
         }
 
+        /* Compteur de favoris */
         #favoris-count {
             background: var(--primary);
             padding: 2px 8px;
@@ -98,7 +104,8 @@
             margin-left: 5px;
         }
 
-        /* ===== HERO ===== */
+        /* ===== SECTION HERO ===== 
+           En-tête avec recherche et filtres */
         .hero {
             background: linear-gradient(rgba(229,9,20,0.2), rgba(0,0,0,0.9)),
                         url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba') center/cover fixed;
@@ -122,7 +129,7 @@
             margin-bottom: 2rem;
         }
 
-        /* ===== RECHERCHE ===== */
+        /* ===== BARRE DE RECHERCHE ===== */
         .search-container {
             max-width: 600px;
             margin: 0 auto 2rem;
@@ -147,6 +154,7 @@
             backdrop-filter: blur(10px);
             color: white;
             border: 2px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
         }
 
         #search-input:focus {
@@ -155,7 +163,7 @@
             box-shadow: 0 0 0 3px rgba(229,9,20,0.3);
         }
 
-        /* ===== FILTRES ===== */
+        /* ===== FILTRES PAR GENRE ===== */
         .genre-filters {
             display: flex;
             flex-wrap: wrap;
@@ -182,20 +190,23 @@
             transform: translateY(-2px);
         }
 
-        /* ===== GRILLE DE FILMS ===== */
+        /* ===== CONTENU PRINCIPAL ===== */
         .main-content {
             max-width: 1400px;
             margin: 3rem auto;
             padding: 0 2rem;
         }
 
+        /* ===== GRILLE DE FILMS ===== 
+           Responsive : s'adapte automatiquement */
         .movies-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 2rem;
         }
 
-        /* ===== FICHE DE FILM COMPLÈTE ===== */
+        /* ===== FICHE DE FILM COMPLÈTE ===== 
+           Carte avec toutes les informations */
         .movie-card {
             background: var(--dark-card);
             border-radius: var(--radius);
@@ -205,6 +216,7 @@
             border: 1px solid rgba(255,255,255,0.05);
             display: flex;
             flex-direction: column;
+            height: 100%;
         }
 
         .movie-card:hover {
@@ -213,10 +225,10 @@
             border-color: var(--primary);
         }
 
-        /* Poster Container */
+        /* ===== CONTENEUR DU POSTER ===== */
         .movie-poster-container {
             position: relative;
-            aspect-ratio: 2/3;
+            aspect-ratio: 2/3;  /* Ratio standard des affiches */
             overflow: hidden;
         }
 
@@ -228,10 +240,10 @@
         }
 
         .movie-card:hover .movie-poster {
-            transform: scale(1.1);
+            transform: scale(1.1);  /* Zoom au survol */
         }
 
-        /* Overlay avec infos */
+        /* ===== OVERLAY AVEC BADGES ===== */
         .movie-overlay {
             position: absolute;
             top: 0;
@@ -248,9 +260,10 @@
         }
 
         .movie-card:hover .movie-overlay {
-            opacity: 1;
+            opacity: 1;  /* Overlay apparaît au survol */
         }
 
+        /* Badge de note IMDb */
         .movie-rating-badge {
             position: absolute;
             top: 1rem;
@@ -265,6 +278,7 @@
             z-index: 2;
         }
 
+        /* Badge année */
         .movie-year-badge {
             position: absolute;
             top: 1rem;
@@ -277,7 +291,7 @@
             z-index: 2;
         }
 
-        /* Informations du film */
+        /* ===== INFORMATIONS DU FILM ===== */
         .movie-info {
             padding: 1.5rem;
             flex: 1;
@@ -289,17 +303,16 @@
         .movie-title {
             font-size: 1.2rem;
             font-weight: 700;
-            margin-bottom: 0.25rem;
             color: white;
         }
 
         .movie-title-original {
             font-size: 0.85rem;
             color: var(--gray);
-            margin-bottom: 0.5rem;
             font-style: italic;
         }
 
+        /* Métadonnées (durée, classification) */
         .movie-meta {
             display: flex;
             justify-content: space-between;
@@ -316,6 +329,7 @@
             text-transform: uppercase;
         }
 
+        /* Tags de genres */
         .movie-genre {
             display: flex;
             flex-wrap: wrap;
@@ -333,17 +347,26 @@
             border: 1px solid rgba(229,9,20,0.3);
         }
 
+        /* Synopsis tronqué */
         .movie-plot {
             font-size: 0.85rem;
             color: #b0b0b0;
             margin: 0.5rem 0;
             display: -webkit-box;
-            -webkit-line-clamp: 2;
+            -webkit-line-clamp: 2;  /* Limite à 2 lignes */
             -webkit-box-orient: vertical;
             overflow: hidden;
             line-height: 1.5;
         }
 
+        /* Réalisateur */
+        .movie-director {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* Casting */
         .movie-cast {
             font-size: 0.8rem;
             color: var(--gray);
@@ -353,12 +376,7 @@
             overflow: hidden;
         }
 
-        .movie-director {
-            font-size: 0.8rem;
-            color: var(--gray);
-            font-weight: 600;
-        }
-
+        /* Récompenses */
         .movie-awards {
             font-size: 0.75rem;
             color: var(--warning);
@@ -367,13 +385,14 @@
             gap: 0.25rem;
         }
 
-        /* Boutons d'action */
+        /* ===== BOUTONS D'ACTION ===== */
         .movie-actions {
             display: flex;
             gap: 0.5rem;
             margin-top: 1rem;
         }
 
+        /* Bouton favori (cœur) */
         .favorite-btn {
             background: rgba(255,255,255,0.1);
             border: 2px solid rgba(255,255,255,0.2);
@@ -399,6 +418,7 @@
             background: var(--primary);
         }
 
+        /* Bouton fiche complète */
         .details-btn {
             flex: 1;
             background: rgba(255,255,255,0.1);
@@ -420,6 +440,7 @@
             border-color: white;
         }
 
+        /* Bouton bande-annonce */
         .trailer-btn {
             width: 40px;
             height: 40px;
@@ -436,11 +457,12 @@
         }
 
         .trailer-btn:hover {
-            background: var(--danger);
+            background: var(--danger, #dc3545);
             border-color: white;
         }
 
-        /* ===== MODAL FICHE COMPLÈTE ===== */
+        /* ===== MODAL ===== 
+           Fenêtre de fiche complète */
         .modal {
             display: none;
             position: fixed;
@@ -470,6 +492,7 @@
             margin: 2rem auto;
         }
 
+        /* Bouton fermeture modal */
         .close-modal {
             position: absolute;
             top: 1rem;
@@ -492,7 +515,7 @@
             transform: rotate(90deg);
         }
 
-        /* Fiche complète dans le modal */
+        /* ===== FICHE COMPLÈTE DANS LE MODAL ===== */
         .movie-full-sheet {
             display: grid;
             grid-template-columns: 350px 1fr;
@@ -511,10 +534,6 @@
             box-shadow: 0 8px 32px rgba(229,9,20,0.4);
         }
 
-        .movie-full-header {
-            margin-bottom: 2rem;
-        }
-
         .movie-full-title {
             font-size: 2.5rem;
             font-weight: 800;
@@ -522,13 +541,7 @@
             color: white;
         }
 
-        .movie-full-title-original {
-            font-size: 1.2rem;
-            color: var(--gray);
-            font-style: italic;
-            margin-bottom: 1rem;
-        }
-
+        /* Barre de métadonnées */
         .movie-full-meta {
             display: flex;
             flex-wrap: wrap;
@@ -545,6 +558,7 @@
             font-weight: 700;
         }
 
+        /* Synopsis complet */
         .movie-full-plot {
             font-size: 1.1rem;
             line-height: 1.8;
@@ -556,6 +570,7 @@
             border-left: 4px solid var(--primary);
         }
 
+        /* Grille d'informations */
         .movie-full-info {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -578,11 +593,7 @@
             gap: 0.5rem;
         }
 
-        .info-block p {
-            color: #b0b0b0;
-            line-height: 1.6;
-        }
-
+        /* Boutons du modal */
         .movie-full-actions {
             display: flex;
             gap: 1rem;
@@ -643,7 +654,24 @@
             gap: 1rem;
         }
 
-        /* ===== RESPONSIVE ===== */
+        /* ===== ANIMATIONS ===== */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
         @media (max-width: 992px) {
             .movie-full-sheet {
                 grid-template-columns: 1fr;
@@ -657,6 +685,10 @@
             .movie-full-info {
                 grid-template-columns: 1fr;
             }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
         }
 
         @media (max-width: 768px) {
@@ -665,12 +697,22 @@
                 gap: 1rem;
             }
             
+            .nav-links a {
+                margin-left: 1rem;
+            }
+            
+            .hero {
+                margin-top: 120px;
+            }
+            
             .hero h2 {
                 font-size: 2rem;
             }
             
             .movies-grid {
                 grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
             }
             
             .modal-content {
@@ -682,17 +724,22 @@
             }
         }
 
-        .hidden { display: none; }
+        /* ===== UTILITAIRES ===== */
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
+    <!-- ===== BARRE DE NAVIGATION ===== -->
     <nav class="navbar">
         <div class="nav-container">
+            <!-- Logo -->
             <div class="logo">
                 <i class="fas fa-film"></i>
                 <h1>CineMatch</h1>
             </div>
+            <!-- Liens de navigation -->
             <div class="nav-links">
                 <a href="#" id="home-link" class="active"><i class="fas fa-home"></i> Accueil</a>
                 <a href="#" id="favorites-link"><i class="fas fa-heart"></i> Favoris <span id="favoris-count">0</span></a>
@@ -700,17 +747,19 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- ===== SECTION HERO ===== -->
     <header class="hero" id="hero">
         <div class="hero-content">
             <h2>Découvrez des films exceptionnels</h2>
             <p>Explorez notre collection de fiches complètes avec toutes les informations</p>
             
+            <!-- Barre de recherche -->
             <div class="search-container">
                 <i class="fas fa-search search-icon"></i>
                 <input type="text" id="search-input" placeholder="Rechercher un film par titre...">
             </div>
             
+            <!-- Filtres par genre -->
             <div class="genre-filters" id="genre-filters">
                 <button class="genre-btn active" data-genre="all">Tous</button>
                 <button class="genre-btn" data-genre="action">Action</button>
@@ -723,15 +772,18 @@
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- ===== CONTENU PRINCIPAL ===== -->
     <main class="main-content">
+        <!-- Grille de films (remplie dynamiquement) -->
         <div id="movies-grid" class="movies-grid"></div>
+        
+        <!-- Spinner de chargement -->
         <div id="loading-spinner" class="hidden" style="text-align: center; padding: 3rem;">
             <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary);"></i>
         </div>
     </main>
 
-    <!-- Modal Fiche Complète -->
+    <!-- ===== MODAL - FICHE COMPLÈTE ===== -->
     <div id="movie-modal" class="modal">
         <div class="modal-content">
             <span class="close-modal">&times;</span>
@@ -740,13 +792,26 @@
     </div>
 
     <script>
-        // ===== CONFIGURATION =====
-        const API_KEY = '3a8908e9';
-        const API_URL = 'https://www.omdbapi.com/';
-        let favorites = JSON.parse(localStorage.getItem('cineFavorites')) || [];
-        let currentSearch = 'inception';
+        // ============================================
+        // CINEMATCH - APPLICATION DE DÉCOUVERTE DE FILMS
+        // ============================================
+        // Auteur : Équipe CineMatch
+        // Version : 1.0.0
+        // Description : Application avec fiches de films complètes,
+        //              système de favoris localStorage, recherche,
+        //              filtres et design responsive.
+        // ============================================
+
+        // ===== 1. CONFIGURATION =====
+        const API_KEY = '3a8908e9';        // Clé API OMDb (gratuite)
+        const API_URL = 'https://www.omdbapi.com/';  // Endpoint OMDb
         
-        // ===== FILMS DE DÉMO AVEC FICHES COMPLÈTES =====
+        // ===== 2. ÉTAT DE L'APPLICATION =====
+        let favorites = JSON.parse(localStorage.getItem('cineFavorites')) || [];  // Favoris persistants
+        let currentSearch = 'inception';    // Recherche par défaut
+        
+        // ===== 3. BASE DE DONNÉES INTÉGRÉE =====
+        // Films de démo avec fiches complètes (fallback si API indisponible)
         const DEMO_MOVIES = [
             {
                 imdbID: 'tt1375666',
@@ -767,8 +832,7 @@
                 imdbRating: '8.8',
                 imdbVotes: '2.5M',
                 BoxOffice: '$836,836,967',
-                Production: 'Warner Bros.',
-                Website: 'N/A'
+                Production: 'Warner Bros.'
             },
             {
                 imdbID: 'tt0468569',
@@ -789,8 +853,7 @@
                 imdbRating: '9.0',
                 imdbVotes: '2.8M',
                 BoxOffice: '$1,005,973,645',
-                Production: 'Warner Bros.',
-                Website: 'N/A'
+                Production: 'Warner Bros.'
             },
             {
                 imdbID: 'tt0111161',
@@ -811,8 +874,7 @@
                 imdbRating: '9.3',
                 imdbVotes: '2.9M',
                 BoxOffice: '$28,341,469',
-                Production: 'Castle Rock Entertainment',
-                Website: 'N/A'
+                Production: 'Castle Rock Entertainment'
             },
             {
                 imdbID: 'tt0068646',
@@ -833,8 +895,7 @@
                 imdbRating: '9.2',
                 imdbVotes: '2M',
                 BoxOffice: '$250,341,816',
-                Production: 'Paramount Pictures',
-                Website: 'N/A'
+                Production: 'Paramount Pictures'
             },
             {
                 imdbID: 'tt0109830',
@@ -855,8 +916,7 @@
                 imdbRating: '8.8',
                 imdbVotes: '2.2M',
                 BoxOffice: '$678,226,465',
-                Production: 'Paramount Pictures',
-                Website: 'N/A'
+                Production: 'Paramount Pictures'
             },
             {
                 imdbID: 'tt0137523',
@@ -877,70 +937,102 @@
                 imdbRating: '8.8',
                 imdbVotes: '2.3M',
                 BoxOffice: '$101,209,702',
-                Production: '20th Century Fox',
-                Website: 'N/A'
+                Production: '20th Century Fox'
             }
         ];
 
-        // ===== ÉLÉMENTS DOM =====
+        // ===== 4. SÉLECTION DES ÉLÉMENTS DOM =====
         const moviesGrid = document.getElementById('movies-grid');
         const searchInput = document.getElementById('search-input');
         const modal = document.getElementById('movie-modal');
         const modalBody = document.getElementById('modal-body');
         const favorisCount = document.getElementById('favoris-count');
+        const hero = document.getElementById('hero');
+        const homeLink = document.getElementById('home-link');
+        const favoritesLink = document.getElementById('favorites-link');
+        const genreButtons = document.querySelectorAll('.genre-btn');
+        const closeModalBtn = document.querySelector('.close-modal');
 
-        // ===== INITIALISATION =====
+        // ===== 5. INITIALISATION =====
         document.addEventListener('DOMContentLoaded', () => {
-            updateFavoritesCount();
-            displayDemoMovies();
-            initEventListeners();
+            console.log('🎬 CineMatch initialisé avec succès !');
+            updateFavoritesCount();     // Met à jour le compteur de favoris
+            displayDemoMovies();        // Affiche les films de démo
+            initEventListeners();       // Initialise tous les écouteurs d'événements
         });
 
+        // ===== 6. INITIALISATION DES ÉCOUTEURS =====
         function initEventListeners() {
+            // Recherche en temps réel
             searchInput.addEventListener('input', handleSearch);
             
-            document.querySelectorAll('.genre-btn').forEach(btn => {
+            // Filtres par genre
+            genreButtons.forEach(btn => {
                 btn.addEventListener('click', handleGenreFilter);
             });
 
-            document.querySelector('.close-modal').addEventListener('click', closeModal);
+            // Fermeture du modal
+            closeModalBtn.addEventListener('click', closeModal);
             window.addEventListener('click', (e) => {
                 if (e.target === modal) closeModal();
             });
 
-            document.getElementById('home-link').addEventListener('click', (e) => {
+            // Navigation
+            homeLink.addEventListener('click', (e) => {
                 e.preventDefault();
                 showHomeView();
             });
 
-            document.getElementById('favorites-link').addEventListener('click', (e) => {
+            favoritesLink.addEventListener('click', (e) => {
                 e.preventDefault();
                 showFavoritesView();
             });
+
+            // Touche Echap pour fermer le modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('show')) {
+                    closeModal();
+                }
+            });
         }
 
-        // ===== AFFICHER LES FILMS DE DÉMO =====
+        // ===== 7. AFFICHAGE DES FILMS =====
         function displayDemoMovies() {
-            moviesGrid.innerHTML = '';
+            moviesGrid.innerHTML = '';  // Vide la grille
             DEMO_MOVIES.forEach(movie => {
                 moviesGrid.appendChild(createMovieCard(movie));
             });
         }
 
-        // ===== CRÉER UNE FICHE DE FILM COMPLÈTE =====
+        // ===== 8. CRÉATION D'UNE CARTE DE FILM =====
         function createMovieCard(movie) {
             const card = document.createElement('div');
             card.className = 'movie-card';
             
+            // Vérifie si le film est dans les favoris
             const isFavorite = favorites.some(fav => fav.imdbID === movie.imdbID);
+            
+            // Gestion du poster (fallback si pas d'image)
             const poster = movie.Poster !== 'N/A' ? movie.Poster : 'https://via.placeholder.com/300x450?text=Pas+de+poster';
+            
+            // Formatage de la note IMDb
             const rating = parseFloat(movie.imdbRating).toFixed(1);
+            
+            // Récupération des 2 premiers genres
             const genreList = movie.Genre ? movie.Genre.split(',').slice(0, 2) : ['Film'];
+            
+            // Synopsis tronqué (120 caractères max)
             const plot = movie.Plot.length > 120 ? movie.Plot.substring(0, 120) + '...' : movie.Plot;
+            
+            // Récupération du réalisateur principal
             const director = movie.Director !== 'N/A' ? movie.Director.split(',').slice(0, 1).join('') : 'Inconnu';
+            
+            // Récupération des 2 acteurs principaux
             const actors = movie.Actors !== 'N/A' ? movie.Actors.split(',').slice(0, 2).join(', ') : 'Non spécifié';
             
+            // Construction du HTML de la carte
             card.innerHTML = `
+                <!-- Conteneur du poster avec overlay -->
                 <div class="movie-poster-container">
                     <img src="${poster}" alt="${movie.Title}" class="movie-poster" loading="lazy">
                     <div class="movie-overlay">
@@ -952,6 +1044,8 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- Informations du film -->
                 <div class="movie-info">
                     <h3 class="movie-title">${movie.Title}</h3>
                     <div class="movie-title-original">${movie.Title}</div>
@@ -983,6 +1077,7 @@
                         </div>
                     ` : ''}
                     
+                    <!-- Boutons d'action -->
                     <div class="movie-actions">
                         <button class="favorite-btn ${isFavorite ? 'active' : ''}" data-imdbid="${movie.imdbID}">
                             <i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i>
@@ -997,7 +1092,9 @@
                 </div>
             `;
 
-            // Événements
+            // === ÉVÉNEMENTS DE LA CARTE ===
+            
+            // Bouton favori
             card.querySelector('.favorite-btn').addEventListener('click', (e) => {
                 e.stopPropagation();
                 toggleFavorite(movie);
@@ -1007,11 +1104,13 @@
                 icon.classList.toggle('far');
             });
 
+            // Bouton fiche complète
             card.querySelector('.details-btn').addEventListener('click', (e) => {
                 e.stopPropagation();
                 showFullMovieSheet(movie);
             });
 
+            // Bouton bande-annonce
             card.querySelector('.trailer-btn').addEventListener('click', (e) => {
                 e.stopPropagation();
                 showTrailer(e.currentTarget.dataset.title);
@@ -1020,23 +1119,28 @@
             return card;
         }
 
-        // ===== AFFICHER LA FICHE COMPLÈTE =====
+        // ===== 9. FICHE COMPLÈTE DANS LE MODAL =====
         function showFullMovieSheet(movie) {
+            // Vérifie si le film est favori
             const isFavorite = favorites.some(fav => fav.imdbID === movie.imdbID);
             
+            // Construction de la fiche complète
             modalBody.innerHTML = `
                 <div class="movie-full-sheet">
+                    <!-- Poster -->
                     <div>
                         <img src="${movie.Poster !== 'N/A' ? movie.Poster : 'https://via.placeholder.com/350x500'}" 
                              alt="${movie.Title}" 
                              class="movie-full-poster">
                     </div>
+                    
+                    <!-- Détails complets -->
                     <div>
                         <div class="movie-full-header">
                             <h1 class="movie-full-title">${movie.Title}</h1>
-                            <div class="movie-full-title-original">${movie.Title}</div>
                         </div>
                         
+                        <!-- Métadonnées -->
                         <div class="movie-full-meta">
                             <span><i class="fas fa-calendar"></i> ${movie.Year}</span>
                             <span><i class="fas fa-clock"></i> ${movie.Runtime}</span>
@@ -1047,11 +1151,13 @@
                             <span><i class="fas fa-vote-yea"></i> ${movie.imdbVotes}</span>
                         </div>
                         
+                        <!-- Synopsis complet -->
                         <div class="movie-full-plot">
                             <i class="fas fa-quote-left" style="color: var(--primary); margin-right: 0.5rem;"></i>
                             ${movie.Plot}
                         </div>
                         
+                        <!-- Blocs d'informations -->
                         <div class="movie-full-info">
                             <div class="info-block">
                                 <h4><i class="fas fa-video"></i> Réalisation</h4>
@@ -1078,6 +1184,7 @@
                             </div>
                         </div>
                         
+                        <!-- Boutons d'action -->
                         <div class="movie-full-actions">
                             <button class="movie-full-btn btn-primary" id="modal-fav-btn">
                                 <i class="${isFavorite ? 'fas' : 'far'} fa-heart"></i>
@@ -1092,6 +1199,7 @@
                 </div>
             `;
 
+            // Événement du bouton favori dans le modal
             document.getElementById('modal-fav-btn').addEventListener('click', () => {
                 toggleFavorite(movie);
                 const btn = document.getElementById('modal-fav-btn');
@@ -1099,21 +1207,29 @@
                 icon.classList.toggle('fas');
                 icon.classList.toggle('far');
                 btn.innerHTML = `${icon.outerHTML} ${icon.classList.contains('fas') ? 'Retirer des favoris' : 'Ajouter aux favoris'}`;
+                
+                // Rafraîchit la carte si on est dans les favoris
+                if (favoritesLink.classList.contains('active')) {
+                    showFavoritesView();
+                }
             });
 
+            // Événement du bouton bande-annonce
             document.getElementById('modal-trailer-btn').addEventListener('click', () => {
                 showTrailer(movie.Title);
             });
 
+            // Affiche le modal
             modal.classList.add('show');
-            document.body.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';  // Empêche le scroll
         }
 
-        // ===== FONCTIONS UTILITAIRES =====
+        // ===== 10. GESTION DES FAVORIS =====
         function toggleFavorite(movie) {
             const index = favorites.findIndex(f => f.imdbID === movie.imdbID);
             
             if (index === -1) {
+                // Ajout aux favoris
                 favorites.push({
                     imdbID: movie.imdbID,
                     Title: movie.Title,
@@ -1125,108 +1241,142 @@
                 });
                 showNotification('✓ Ajouté aux favoris !');
             } else {
+                // Retrait des favoris
                 favorites.splice(index, 1);
                 showNotification('✗ Retiré des favoris');
             }
             
+            // Sauvegarde dans localStorage
             localStorage.setItem('cineFavorites', JSON.stringify(favorites));
+            
+            // Met à jour le compteur
             updateFavoritesCount();
         }
 
+        // ===== 11. MISE À JOUR DU COMPTEUR =====
         function updateFavoritesCount() {
             favorisCount.textContent = favorites.length;
         }
 
+        // ===== 12. AFFICHAGE DES NOTIFICATIONS =====
         function showNotification(message) {
             const notif = document.createElement('div');
             notif.className = 'notification';
             notif.innerHTML = `<i class="fas fa-heart" style="color: var(--primary);"></i> ${message}`;
             document.body.appendChild(notif);
             
+            // Disparition après 3 secondes
             setTimeout(() => {
                 notif.style.animation = 'slideOut 0.3s ease';
                 setTimeout(() => notif.remove(), 300);
             }, 3000);
         }
 
+        // ===== 13. RECHERCHE BANDE-ANNONCE =====
         function showTrailer(title) {
+            // Ouvre YouTube avec la recherche du trailer
             window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(title + ' trailer')}`, '_blank');
+            showNotification(`Recherche de "${title}" sur YouTube...`);
         }
 
+        // ===== 14. GESTION DE LA RECHERCHE =====
         function handleSearch(e) {
             const searchTerm = e.target.value.trim();
+            
             if (searchTerm.length > 2) {
+                // Filtre les films par titre
                 const filtered = DEMO_MOVIES.filter(movie => 
                     movie.Title.toLowerCase().includes(searchTerm.toLowerCase())
                 );
+                
                 moviesGrid.innerHTML = '';
                 if (filtered.length > 0) {
                     filtered.forEach(movie => moviesGrid.appendChild(createMovieCard(movie)));
+                    showNotification(`${filtered.length} film(s) trouvé(s)`);
                 } else {
                     moviesGrid.innerHTML = '<div style="text-align: center; padding: 3rem;">Aucun film trouvé</div>';
                 }
             } else if (searchTerm.length === 0) {
+                // Réinitialise l'affichage
                 displayDemoMovies();
             }
         }
 
+        // ===== 15. GESTION DES FILTRES PAR GENRE =====
         function handleGenreFilter(e) {
             const genre = e.currentTarget.dataset.genre;
-            document.querySelectorAll('.genre-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Met à jour l'état actif des boutons
+            genreButtons.forEach(btn => btn.classList.remove('active'));
             e.currentTarget.classList.add('active');
             
             if (genre === 'all') {
+                // Affiche tous les films
                 displayDemoMovies();
+                showNotification('Affichage de tous les films');
             } else {
+                // Filtre par genre
                 const filtered = DEMO_MOVIES.filter(movie => 
                     movie.Genre.toLowerCase().includes(genre.toLowerCase())
                 );
+                
                 moviesGrid.innerHTML = '';
                 filtered.forEach(movie => moviesGrid.appendChild(createMovieCard(movie)));
+                showNotification(`${filtered.length} film(s) ${genre}`);
             }
         }
 
+        // ===== 16. VUE ACCUEIL =====
         function showHomeView() {
-            document.getElementById('hero').classList.remove('hidden');
+            hero.classList.remove('hidden');
             displayDemoMovies();
-            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
-            document.getElementById('home-link').classList.add('active');
+            
+            // Met à jour la navigation active
+            homeLink.classList.add('active');
+            favoritesLink.classList.remove('active');
+            
+            // Réinitialise les filtres
+            genreButtons.forEach(btn => {
+                if (btn.dataset.genre === 'all') {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
         }
 
+        // ===== 17. VUE FAVORIS =====
         function showFavoritesView() {
-            document.getElementById('hero').classList.add('hidden');
+            hero.classList.add('hidden');
             moviesGrid.innerHTML = '';
             
+            // Met à jour la navigation active
+            favoritesLink.classList.add('active');
+            homeLink.classList.remove('active');
+            
             if (favorites.length === 0) {
-                moviesGrid.innerHTML = '<div style="text-align: center; padding: 3rem;">Aucun favori pour le moment</div>';
+                // Message si aucun favori
+                moviesGrid.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; grid-column: 1/-1;">
+                        <i class="fas fa-heart" style="font-size: 4rem; color: var(--gray); margin-bottom: 1rem;"></i>
+                        <h3>Aucun favori pour le moment</h3>
+                        <p style="color: var(--gray); margin-top: 1rem;">Ajoutez des films à vos favoris en cliquant sur le cœur ❤️</p>
+                    </div>
+                `;
             } else {
+                // Affiche les favoris
                 favorites.forEach(movie => {
                     moviesGrid.appendChild(createMovieCard(movie));
                 });
+                showNotification(`${favorites.length} film(s) dans vos favoris`);
             }
-            
-            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
-            document.getElementById('favorites-link').classList.add('active');
         }
 
+        // ===== 18. FERMETURE DU MODAL =====
         function closeModal() {
             modal.classList.remove('show');
-            document.body.style.overflow = '';
+            document.body.style.overflow = '';  // Réactive le scroll
         }
-
-        // Style pour les animations
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes slideIn {
-                from { transform: translateX(100%); opacity: 0; }
-                to { transform: translateX(0); opacity: 1; }
-            }
-            @keyframes slideOut {
-                from { transform: translateX(0); opacity: 1; }
-                to { transform: translateX(100%); opacity: 0; }
-            }
-        `;
-        document.head.appendChild(style);
     </script>
 </body>
 </html>
